@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ケミコネクト</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- タイトル画面 -->
+        <div id="title-screen" class="screen active">
+            <div class="logo">
+                <h1>ケミコネクト</h1>
+            </div>
+            <div class="menu">
+                <button class="btn btn-difficulty" data-diff="1">🧪 初級</button>
+                <button class="btn btn-difficulty" data-diff="2">⚗️ 中級</button>
+                <button class="btn btn-difficulty" data-diff="3">🔬 上級</button>
+            </div>
+            <div class="controls-hint">
+                <p>💡 タップで回転 / 横スワイプで移動</p>
+                <p>💡 下スワイプで即落下</p>
+                <p>💡 配置済みブロックはタッチで自由に移動！</p>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen">
+            <div class="top-ui">
+                <div class="time-container">
+                    <div class="time-bar"><div class="time-fill" id="time-fill"></div></div>
+                    <div class="time-text" id="time-text">60</div>
+                </div>
+                <div class="score-container">
+                    <span>SCORE</span>
+                    <span id="score-text">0</span>
+                </div>
+            </div>
+            
+            <div class="persistent-recipe-container">
+                <span>📋 </span>
+                <span id="persistent-recipe-list"></span>
+            </div>
+            
+            <div class="board-container">
+                <div id="game-board"></div>
+            </div>
+
+            <div class="toast-container" id="toast-container"></div>
+
+            <!-- カウントダウンオーバーレイ -->
+            <div id="countdown-overlay" class="countdown-overlay hidden">
+                <div id="countdown-number" class="countdown-number"></div>
+            </div>
+        </div>
+
+        <!-- リザルト画面 -->
+        <div id="result-screen" class="screen">
+            <div class="result-header">🎉 おつかれさま！</div>
+            <div class="result-card">
+                <div class="result-row">
+                    <span class="result-label">SCORE</span>
+                    <span class="result-value" id="final-score">0</span>
+                </div>
+                <div class="result-divider"></div>
+                <div class="result-row">
+                    <span class="result-label">HIGH SCORE</span>
+                    <span class="result-value result-high" id="high-score">0</span>
+                </div>
+                <div id="new-record" class="new-record hidden">🏆 NEW RECORD!</div>
+            </div>
+            <div class="menu">
+                <button class="btn btn-primary" id="btn-retry">🔄 もう一度遊ぶ</button>
+                <button class="btn btn-secondary" id="btn-back-title">🏠 タイトルへ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/chemistry.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
